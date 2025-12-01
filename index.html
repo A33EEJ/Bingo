@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo 2.0</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0b1b2b;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  text-align:center;
+  background:#071029;
+  padding:30px;
+  border-radius:15px;
+  width:400px;
+}
+
+.number{
+  font-size:80px;
+  margin:20px 0;
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:15px;
+}
+
+button{
+  padding:14px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Bingo 2.0</h1>
+  <p>Numbers 1 – 100 (no repeats)</p>
+
+  <div class="number" id="number">?</div>
+
+  <button onclick="newNumber()">DRAW</button>
+  <button onclick="resetBingo()">RESET</button>
+</div>
+
+<script>
+let numbers = [];
+
+// Llenar con números del 1 al 100
+function fillNumbers(){
+  numbers = [];
+  for(let i = 1; i <= 100; i++){
+    numbers.push(i);
+  }
+}
+fillNumbers();
+
+// Función para sacar número SIN REPETIR
+function newNumber(){
+
+  if(numbers.length === 0){
+    alert("All numbers have been drawn. Press RESET to start again.");
+    return;
+  }
+
+  let index = Math.floor(Math.random() * numbers.length);
+  let selected = numbers[index];
+
+  // Quitar el número del arreglo para que no se repita
+  numbers.splice(index, 1);
+
+  document.getElementById("number").textContent = selected;
+}
+
+// Reiniciar bingo
+function resetBingo(){
+  fillNumbers();
+  document.getElementById("number").textContent = "?";
+}
+</script>
+
+</body>
+</html>
